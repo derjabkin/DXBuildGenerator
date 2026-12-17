@@ -11,6 +11,7 @@ namespace DXBuildGenerator
     using System.Linq;
     using Microsoft.Build.Evaluation;
     using System.Reflection;
+    using System.IO;
 
     class SortedProjects
     {
@@ -22,7 +23,10 @@ namespace DXBuildGenerator
 
         public void Add(ProjectInfo projectInfo)
         {
-            projects.Add(projectInfo.MSBuildProject.GetAssemblyName(), projectInfo);
+            string assemblyName = projectInfo.MSBuildProject.GetAssemblyName();
+            if (string.IsNullOrWhiteSpace(assemblyName))
+                assemblyName = Path.GetFileNameWithoutExtension(projectInfo.MSBuildProject.FullPath);
+            projects.Add(assemblyName, projectInfo);
         }
 
         public void AddExcluded(string assemblyName)

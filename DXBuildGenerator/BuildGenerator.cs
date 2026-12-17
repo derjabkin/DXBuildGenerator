@@ -302,7 +302,8 @@ namespace DXBuildGenerator
             }
             else if (targetFramework.StartsWith("net", StringComparison.OrdinalIgnoreCase))
             {
-                if (string.Compare(targetFramework, "net5") >= 0)
+                // Ordinal comparison puts "net10.0" before "net5"; .NET 5+ TFMs are the only ones with a dot (net8.0, net10.0-windows).
+                if (targetFramework.Contains('.'))
                     return (ProjectPlatform.NetCore, null);
                 else if (string.Compare(targetFramework, "net452") <= 0)
                 {
